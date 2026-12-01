@@ -21,6 +21,7 @@ import { CONTACT } from './data';
         <nav id="nav" class="nav" [class.open]="menuOpen" aria-label="Navigation principale">
           <a routerLink="/" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
           <a routerLink="/services" routerLinkActive="on">Services</a>
+          <a routerLink="/" fragment="realisations">Réalisations</a>
           <a routerLink="/contact" routerLinkActive="on">Devis</a>
           <a class="nav-phone" [href]="c.phoneLink">{{ c.phoneDisplay }}</a>
         </nav>
