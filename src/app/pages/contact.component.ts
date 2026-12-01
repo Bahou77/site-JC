@@ -109,7 +109,7 @@ export class ContactComponent {
     });
 
     try {
-      const response = await fetch('/', {
+      const response = await fetch('/netlify-forms/contact.html', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: body.toString()
