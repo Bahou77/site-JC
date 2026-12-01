@@ -10,8 +10,8 @@ import { SERVICES } from '../data';
     <section class="page-head">
       <div class="wrap">
         <p class="tag tag-dark">Nos services</p>
-        <h1 class="big">Ce que nous faisons.</h1>
-        <p class="page-lead">Six prestations pour vos arbres, vos terres et vos projets, autour d’Agen.</p>
+        <h1 class="big">Tous vos travaux extérieurs.</h1>
+        <p class="page-lead">Terrassement, travaux agricoles, piscine et entretien des arbres : JCB réunit plusieurs métiers pour simplifier vos projets autour d’Agen.</p>
       </div>
     </section>
 

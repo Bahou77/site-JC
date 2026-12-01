@@ -6,9 +6,9 @@ import { PrivacyComponent } from './pages/privacy.component';
 import { LegalComponent } from './pages/legal.component';
 
 export const routes: Routes = [
-  { path: '', component: HomeComponent, title: 'JCB Élagage Abattage Multiservices — Agen et alentours' },
-  { path: 'services', component: ServicesComponent, title: 'Nos services — JCB Élagage Abattage Multiservices' },
-  { path: 'contact', component: ContactComponent, title: 'Devis et contact — JCB Élagage Abattage Multiservices' },
+  { path: '', component: HomeComponent, title: 'JCB Multiservices — Terrassement, agricole et travaux extérieurs à Agen' },
+  { path: 'services', component: ServicesComponent, title: 'Tous nos services — JCB Multiservices à Agen' },
+  { path: 'contact', component: ContactComponent, title: 'Devis et contact — JCB Multiservices à Agen' },
   { path: 'confidentialite', component: PrivacyComponent, title: 'Confidentialité — JCB Élagage Abattage Multiservices' },
   { path: 'mentions-legales', component: LegalComponent, title: 'Mentions légales — JCB Élagage Abattage Multiservices' },
   { path: '**', redirectTo: '' }

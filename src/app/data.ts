@@ -21,8 +21,35 @@ export const CONTACT = {
 
 export const SERVICES: Service[] = [
   {
-    id: 'elagage',
+    id: 'terrassement',
     number: '01',
+    title: 'Terrassement',
+    group: 'terre',
+    summary: 'Préparer le terrain avant de construire.',
+    details: 'Nivellement, tranchées, plateformes : la base de tout bon chantier se joue dans la terre.',
+    points: ['Nivellement et plateformes', 'Tranchées', 'Préparation avant construction']
+  },
+  {
+    id: 'agricole',
+    number: '02',
+    title: 'Prestations agricoles',
+    group: 'terre',
+    summary: 'Tous travaux agricoles, selon vos besoins.',
+    details: 'Exploitants et propriétaires de terres : une prestation sur mesure pour vos travaux, sans avoir à investir dans le matériel.',
+    points: ['Travaux sur demande', 'Particuliers et exploitants', 'Devis selon le chantier']
+  },
+  {
+    id: 'piscine',
+    number: '03',
+    title: 'Installation de piscine',
+    group: 'terre',
+    summary: 'De la fouille à la mise en place de votre bassin.',
+    details: 'Le terrassement et l’installation de votre piscine pris en charge par un seul intervenant.',
+    points: ['Fouille et terrassement', 'Mise en place du bassin', 'Un seul interlocuteur']
+  },
+  {
+    id: 'elagage',
+    number: '04',
     title: 'Élagage',
     group: 'arbre',
     summary: 'Tailler pour garder des arbres sains et sûrs.',
@@ -31,7 +58,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'abattage',
-    number: '02',
+    number: '05',
     title: 'Abattage',
     group: 'arbre',
     summary: 'Faire tomber l’arbre qui doit partir, en sécurité.',
@@ -40,38 +67,11 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'dessouchage',
-    number: '03',
+    number: '06',
     title: 'Dessouchage',
     group: 'arbre',
     summary: 'Supprimer la souche, récupérer le terrain.',
     details: 'Une fois l’arbre coupé, la souche reste. On la retire pour libérer l’espace et préparer ce qui vient ensuite : pelouse, construction, plantation.',
     points: ['Souches après abattage', 'Terrain remis en état', 'Préparation d’aménagements']
-  },
-  {
-    id: 'agricole',
-    number: '04',
-    title: 'Prestations agricoles',
-    group: 'terre',
-    summary: 'Tous travaux agricoles, selon vos besoins.',
-    details: 'Exploitants et propriétaires de terres : une prestation sur mesure pour vos travaux, sans avoir à investir dans le matériel.',
-    points: ['Travaux sur demande', 'Particuliers et exploitants', 'Devis selon le chantier']
-  },
-  {
-    id: 'terrassement',
-    number: '05',
-    title: 'Terrassement',
-    group: 'terre',
-    summary: 'Préparer le terrain avant de construire.',
-    details: 'Nivellement, tranchées, plateformes : la base de tout bon chantier se joue dans la terre.',
-    points: ['Nivellement et plateformes', 'Tranchées', 'Préparation avant construction']
-  },
-  {
-    id: 'piscine',
-    number: '06',
-    title: 'Installation de piscine',
-    group: 'terre',
-    summary: 'De la fouille à la mise en place de votre bassin.',
-    details: 'Le terrassement et l’installation de votre piscine pris en charge par un seul intervenant.',
-    points: ['Fouille et terrassement', 'Mise en place du bassin', 'Un seul interlocuteur']
   }
 ];

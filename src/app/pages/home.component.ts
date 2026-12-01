@@ -2,6 +2,15 @@ import { Component, HostListener } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CONTACT, SERVICES } from '../data';
 
+type GalleryCategory = 'toutes' | 'piscines' | 'terrassement' | 'arbres' | 'exterieurs';
+
+interface GalleryPhoto {
+  src: string;
+  title: string;
+  alt: string;
+  category: Exclude<GalleryCategory, 'toutes'>;
+}
+
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -12,13 +21,13 @@ import { CONTACT, SERVICES } from '../data';
         <div class="hero-copy">
           <p class="tag">Agen · Lot-et-Garonne</p>
           <h1>
-            <span>Arbres.</span>
-            <span>Terre.</span>
-            <span>Chantiers.</span>
+            <span>Multiservices.</span>
+            <span>Terrains.</span>
+            <span>Extérieurs.</span>
           </h1>
           <p class="hero-text">
-            JCB Élagage Abattage Multiservices s’occupe de vos arbres et de votre terrain, du
-            premier coup de tronçonneuse jusqu’au dernier coup de pelle.
+            JCB accompagne vos travaux extérieurs de la préparation du terrain aux aménagements :
+            terrassement, travaux agricoles, installation de piscine, élagage, abattage et dessouchage.
           </p>
           <div class="btns">
             <a class="btn btn-dark" routerLink="/contact">Demander un devis</a>
@@ -42,8 +51,8 @@ import { CONTACT, SERVICES } from '../data';
       <div class="ticker-track">
         @for (group of [1, 2]; track group) {
           <div class="ticker-group">
-            <span>Élagage</span><i>✱</i><span>Abattage</span><i>✱</i><span>Dessouchage</span><i>✱</i>
-            <span>Agricole</span><i>✱</i><span>Terrassement</span><i>✱</i><span>Piscine</span><i>✱</i>
+            <span>Multiservices</span><i>✱</i><span>Terrassement</span><i>✱</i><span>Piscine</span><i>✱</i>
+            <span>Agricole</span><i>✱</i><span>Élagage</span><i>✱</i><span>Dessouchage</span><i>✱</i>
           </div>
         }
       </div>
@@ -51,13 +60,13 @@ import { CONTACT, SERVICES } from '../data';
 
     <section class="block">
       <div class="wrap">
-        <h2 class="big">Deux métiers,<br>un seul interlocuteur.</h2>
+        <h2 class="big">Plusieurs travaux,<br>un seul interlocuteur.</h2>
 
         <div class="poles">
           <article class="pole pole-dark">
-            <p class="pole-n">L’arbre</p>
+            <p class="pole-n">Terrains & projets</p>
             <ul>
-              @for (s of arbre; track s.id) {
+              @for (s of terre; track s.id) {
                 <li>
                   <a [routerLink]="['/services']" [fragment]="s.id">
                     <span>{{ s.title }}</span><em>{{ s.summary }}</em>
@@ -68,9 +77,9 @@ import { CONTACT, SERVICES } from '../data';
           </article>
 
           <article class="pole pole-light">
-            <p class="pole-n">La terre</p>
+            <p class="pole-n">Arbres & extérieur</p>
             <ul>
-              @for (s of terre; track s.id) {
+              @for (s of arbre; track s.id) {
                 <li>
                   <a [routerLink]="['/services']" [fragment]="s.id">
                     <span>{{ s.title }}</span><em>{{ s.summary }}</em>
@@ -88,9 +97,21 @@ import { CONTACT, SERVICES } from '../data';
         <p class="tag tag-dark">Nos réalisations</p>
         <h2 class="big">Le travail,<br>en images.</h2>
 
+        <div class="gallery-filters" aria-label="Filtrer les réalisations">
+          @for (filter of filters; track filter.id) {
+            <button
+              type="button"
+              [class.active]="activeCategory === filter.id"
+              [attr.aria-pressed]="activeCategory === filter.id"
+              (click)="setCategory(filter.id)"
+            >{{ filter.label }}</button>
+          }
+        </div>
+        <p class="gallery-count">{{ visiblePhotos.length }} photo{{ visiblePhotos.length > 1 ? 's' : '' }}</p>
+
         <div class="gallery-grid">
-          @for (photo of photos; track photo.src; let index = $index) {
-            <button class="gallery-item" type="button" (click)="openPhoto(index)" [attr.aria-label]="'Agrandir : ' + photo.alt">
+          @for (photo of visiblePhotos; track photo.src; let index = $index) {
+            <button class="gallery-item" type="button" (click)="openPhoto(photo)" [attr.aria-label]="'Agrandir : ' + photo.alt">
               <img [src]="photo.src" [alt]="photo.alt" [loading]="index < 2 ? 'eager' : 'lazy'">
               <span>{{ photo.title }}</span>
             </button>
@@ -113,7 +134,7 @@ import { CONTACT, SERVICES } from '../data';
 
     <section class="cta">
       <div class="wrap cta-in">
-        <h2>Un arbre à abattre ?<br>Un terrain à préparer ?</h2>
+        <h2>Un terrain à préparer ?<br>Un extérieur à aménager ?</h2>
         <div class="btns">
           <a class="btn btn-dark" routerLink="/contact">Demander un devis</a>
           <a class="btn btn-line" [href]="c.phoneLink">{{ c.phoneDisplay }}</a>
@@ -122,12 +143,12 @@ import { CONTACT, SERVICES } from '../data';
     </section>
 
     @if (selectedPhoto !== null) {
-      <div class="lightbox" role="dialog" aria-modal="true" [attr.aria-label]="photos[selectedPhoto].alt" (click)="closePhoto()">
+      <div class="lightbox" role="dialog" aria-modal="true" [attr.aria-label]="selectedPhoto.alt" (click)="closePhoto()">
         <button class="lightbox-close" type="button" aria-label="Fermer la photo" (click)="closePhoto()">×</button>
         <button class="lightbox-arrow lightbox-prev" type="button" aria-label="Photo précédente" (click)="$event.stopPropagation(); showPrevious()">‹</button>
         <figure (click)="$event.stopPropagation()">
-          <img [src]="photos[selectedPhoto].src" [alt]="photos[selectedPhoto].alt">
-          <figcaption>{{ photos[selectedPhoto].title }} · {{ selectedPhoto + 1 }} / {{ photos.length }}</figcaption>
+          <img [src]="selectedPhoto.src" [alt]="selectedPhoto.alt">
+          <figcaption>{{ selectedPhoto.title }} · {{ currentPhotoNumber }} / {{ visiblePhotos.length }}</figcaption>
         </figure>
         <button class="lightbox-arrow lightbox-next" type="button" aria-label="Photo suivante" (click)="$event.stopPropagation(); showNext()">›</button>
       </div>
@@ -138,21 +159,61 @@ export class HomeComponent {
   readonly c = CONTACT;
   readonly arbre = SERVICES.filter((s) => s.group === 'arbre');
   readonly terre = SERVICES.filter((s) => s.group === 'terre');
-  readonly photos = [
-    { src: '/gallery/chantier-2.webp', title: 'Débroussaillage et préparation de terrain', alt: 'Engin de chantier nettoyant un terrain envahi par les branches' },
-    { src: '/gallery/chantier-8.webp', title: 'Travaux de terrassement', alt: 'Engin effectuant des travaux de terrassement' },
-    { src: '/gallery/chantier-4.webp', title: 'Dessouchage', alt: 'Souche et copeaux après un dessouchage' },
-    { src: '/gallery/chantier-1.webp', title: 'Installation de piscine', alt: 'Mise en place d’une piscine dans un terrain préparé' },
-    { src: '/gallery/piscine-01.webp', title: 'Piscine terminée', alt: 'Piscine terminée avec terrasse et jardin' },
-    { src: '/gallery/chantier-5.webp', title: 'Préparation de sol', alt: 'Sol préparé avec géotextile et matériaux drainants' },
-    { src: '/gallery/chantier-7.webp', title: 'Élagage', alt: 'Arbre élagué au-dessus de massifs et d’un bâtiment' },
-    { src: '/gallery/chantier-6.webp', title: 'Aménagement extérieur', alt: 'Aménagement d’un accès extérieur en bord de parc' },
-    { src: '/gallery/chantier-3.webp', title: 'Équipement de piscine', alt: 'Système de filtration et équipements d’une piscine' }
+  readonly filters: { id: GalleryCategory; label: string }[] = [
+    { id: 'toutes', label: 'Toutes' },
+    { id: 'piscines', label: 'Piscines' },
+    { id: 'terrassement', label: 'Terrassement' },
+    { id: 'arbres', label: 'Arbres & élagage' },
+    { id: 'exterieurs', label: 'Extérieurs' }
   ];
-  selectedPhoto: number | null = null;
+  readonly photos: GalleryPhoto[] = [
+    { src: '/gallery/chantier-2.webp', title: 'Débroussaillage et préparation de terrain', alt: 'Engin nettoyant un terrain envahi par les branches', category: 'terrassement' },
+    { src: '/gallery/chantier-8.webp', title: 'Travaux de terrassement', alt: 'Engin effectuant des travaux de terrassement', category: 'terrassement' },
+    { src: '/gallery/chantier-4.webp', title: 'Dessouchage', alt: 'Souche et copeaux après un dessouchage', category: 'arbres' },
+    { src: '/gallery/chantier-1.webp', title: 'Installation de piscine', alt: 'Mise en place d’une piscine dans un terrain préparé', category: 'piscines' },
+    { src: '/gallery/piscine-01.webp', title: 'Piscine terminée', alt: 'Piscine terminée avec terrasse et jardin', category: 'piscines' },
+    { src: '/gallery/chantier-5.webp', title: 'Préparation de sol', alt: 'Sol préparé avec géotextile et matériaux drainants', category: 'exterieurs' },
+    { src: '/gallery/chantier-7.webp', title: 'Élagage', alt: 'Arbre élagué au-dessus de massifs et d’un bâtiment', category: 'arbres' },
+    { src: '/gallery/chantier-6.webp', title: 'Aménagement extérieur', alt: 'Aménagement d’un accès extérieur en bord de parc', category: 'exterieurs' },
+    { src: '/gallery/chantier-3.webp', title: 'Équipement de piscine', alt: 'Système de filtration et équipements d’une piscine', category: 'piscines' },
+    ...Array.from({ length: 16 }, (_, index) => ({
+      src: `/gallery/new/piscine-${String(index + 1).padStart(2, '0')}.jpg`,
+      title: index < 5 ? 'Installation de piscine' : index < 10 ? 'Aménagement autour de piscine' : 'Équipements et finition de piscine',
+      alt: index < 5 ? 'Travaux de terrassement pour l’installation d’une piscine' : index < 10 ? 'Aménagement et finitions autour d’une piscine' : 'Équipements techniques d’une piscine',
+      category: 'piscines' as const
+    })),
+    ...Array.from({ length: 3 }, (_, index) => ({
+      src: `/gallery/new/terrassement-${String(index + 1).padStart(2, '0')}.jpg`,
+      title: index === 2 ? 'Tranchée et réseaux' : 'Terrassement',
+      alt: index === 2 ? 'Tranchée préparée pour le passage de réseaux' : 'Terrassement avec réseau enterré',
+      category: 'terrassement' as const
+    })),
+    ...Array.from({ length: 10 }, (_, index) => ({
+      src: `/gallery/new/arbres-${String(index + 1).padStart(2, '0')}.jpg`,
+      title: index < 2 ? 'Abattage et dessouchage' : 'Élagage et entretien des arbres',
+      alt: index < 2 ? 'Arbre abattu et travaux de dessouchage' : 'Travaux d’élagage réalisés avec une nacelle',
+      category: 'arbres' as const
+    }))
+  ];
+  activeCategory: GalleryCategory = 'toutes';
+  selectedPhoto: GalleryPhoto | null = null;
 
-  openPhoto(index: number): void {
-    this.selectedPhoto = index;
+  get visiblePhotos(): GalleryPhoto[] {
+    return this.activeCategory === 'toutes'
+      ? this.photos
+      : this.photos.filter((photo) => photo.category === this.activeCategory);
+  }
+
+  get currentPhotoNumber(): number {
+    return this.selectedPhoto === null ? 0 : this.visiblePhotos.indexOf(this.selectedPhoto) + 1;
+  }
+
+  setCategory(category: GalleryCategory): void {
+    this.activeCategory = category;
+  }
+
+  openPhoto(photo: GalleryPhoto): void {
+    this.selectedPhoto = photo;
     document.body.classList.add('lightbox-open');
   }
 
@@ -163,13 +224,15 @@ export class HomeComponent {
 
   showPrevious(): void {
     if (this.selectedPhoto !== null) {
-      this.selectedPhoto = (this.selectedPhoto - 1 + this.photos.length) % this.photos.length;
+      const index = this.visiblePhotos.indexOf(this.selectedPhoto);
+      this.selectedPhoto = this.visiblePhotos[(index - 1 + this.visiblePhotos.length) % this.visiblePhotos.length];
     }
   }
 
   showNext(): void {
     if (this.selectedPhoto !== null) {
-      this.selectedPhoto = (this.selectedPhoto + 1) % this.photos.length;
+      const index = this.visiblePhotos.indexOf(this.selectedPhoto);
+      this.selectedPhoto = this.visiblePhotos[(index + 1) % this.visiblePhotos.length];
     }
   }
 

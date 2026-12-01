@@ -15,7 +15,7 @@ import { CONTACT } from './data';
       <div class="wrap topbar-in">
         <a class="logo" routerLink="/" aria-label="JCB Élagage Abattage Multiservices, accueil">
           <span class="logo-box">JCB</span>
-          <span class="logo-sub">Élagage<br>Abattage<br>Multiservices</span>
+          <span class="logo-sub">Multiservices<br>Terrassement<br>Travaux extérieurs</span>
         </a>
 
         <nav id="nav" class="nav" [class.open]="menuOpen" aria-label="Navigation principale">
@@ -38,7 +38,7 @@ import { CONTACT } from './data';
       <div class="wrap foot-in">
         <div>
           <p class="foot-logo">JCB</p>
-          <p>Élagage · Abattage · Multiservices<br>{{ c.zone }}</p>
+          <p>Multiservices · Terrains · Extérieurs<br>{{ c.zone }}</p>
         </div>
         <div>
           <p class="foot-title">Contact</p>
