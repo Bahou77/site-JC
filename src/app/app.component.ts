@@ -45,10 +45,10 @@ import { CONTACT } from './data';
         </div>
         <div>
           <p class="foot-title">Navigation</p>
-          <p><a routerLink="/services">Services</a><br><a routerLink="/contact">Demander un devis</a><br><a routerLink="/confidentialite">Confidentialité</a></p>
+          <p><a routerLink="/services">Services</a><br><a routerLink="/contact">Demander un devis</a><br><a routerLink="/mentions-legales">Mentions légales</a><br><a routerLink="/confidentialite">Confidentialité</a></p>
         </div>
       </div>
-      <p class="wrap foot-copy">© {{ year }} JCB Élagage Abattage Multiservices · <a routerLink="/confidentialite">Données personnelles</a></p>
+      <p class="wrap foot-copy">© {{ year }} JCB Élagage Abattage Multiservices · <a routerLink="/mentions-legales">Mentions légales</a> · <a routerLink="/confidentialite">Données personnelles</a></p>
     </footer>
 
     <a class="fab" [href]="c.phoneLink" [attr.aria-label]="'Appeler le ' + c.phoneDisplay">Appeler</a>

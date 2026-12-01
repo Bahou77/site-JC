@@ -9,6 +9,10 @@ export interface Service {
 }
 
 export const CONTACT = {
+  legalName: 'JCB Élagage Abattage Multiservices',
+  legalStatus: 'Micro-entreprise',
+  address: '986 Rte des Bois, 47470 Dondas',
+  publisher: 'Jean-Cyril Bonnet',
   phoneDisplay: '06 78 35 40 17',
   phoneLink: 'tel:+33678354017',
   email: 'jean-cyril-bonnet@orange.fr',

@@ -40,9 +40,11 @@ import { CONTACT, SERVICES } from '../data';
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        @for (n of [1, 2]; track n) {
-          <span>Élagage</span><i>✱</i><span>Abattage</span><i>✱</i><span>Dessouchage</span><i>✱</i>
-          <span>Agricole</span><i>✱</i><span>Terrassement</span><i>✱</i><span>Piscine</span><i>✱</i>
+        @for (group of [1, 2]; track group) {
+          <div class="ticker-group">
+            <span>Élagage</span><i>✱</i><span>Abattage</span><i>✱</i><span>Dessouchage</span><i>✱</i>
+            <span>Agricole</span><i>✱</i><span>Terrassement</span><i>✱</i><span>Piscine</span><i>✱</i>
+          </div>
         }
       </div>
     </div>
