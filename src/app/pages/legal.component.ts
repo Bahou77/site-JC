@@ -19,7 +19,8 @@ import { CONTACT } from '../data';
           <p>
             {{ c.legalName }}<br>
             {{ c.legalStatus }}<br>
-            {{ c.address }}
+            {{ c.address }}<br>
+            SIRET : {{ c.siret }}
           </p>
           <p>
             Téléphone : <a [href]="c.phoneLink">{{ c.phoneDisplay }}</a><br>

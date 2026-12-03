@@ -37,12 +37,13 @@ create table if not exists public.business_profile (
 );
 
 insert into public.business_profile (
-  id, business_name, address, postal_code, city, phone, email,
+  id, business_name, address, postal_code, city, phone, email, siret,
   vat_rate, vat_note, payment_terms
 ) values (
   1, 'JCB Élagage Abattage Multiservices',
   '986 Rte des Bois', '47470', 'Dondas',
   '06 78 35 40 17', 'jean-cyril-bonnet@orange.fr',
+  '951 098 342 00011',
   0, 'TVA non applicable - article 293 B du CGI à confirmer selon le régime réel',
   'Devis valable 30 jours. Paiement selon les conditions convenues avant le démarrage des travaux.'
 ) on conflict (id) do nothing;
