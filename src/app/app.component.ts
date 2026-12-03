@@ -11,6 +11,7 @@ import { CONTACT } from './data';
   template: `
     <a class="skip" href="#contenu">Aller au contenu</a>
 
+    @if (!isAdmin) {
     <header class="topbar" [class.is-stuck]="stuck">
       <div class="wrap topbar-in">
         <a class="logo" routerLink="/" aria-label="JCB Élagage Abattage Multiservices, accueil">
@@ -31,9 +32,11 @@ import { CONTACT } from './data';
         </button>
       </div>
     </header>
+    }
 
     <main id="contenu"><router-outlet /></main>
 
+    @if (!isAdmin) {
     <footer class="foot">
       <div class="wrap foot-in">
         <div>
@@ -53,6 +56,7 @@ import { CONTACT } from './data';
     </footer>
 
     <a class="fab" [href]="c.phoneLink" [attr.aria-label]="'Appeler le ' + c.phoneDisplay">Appeler</a>
+    }
   `
 })
 export class AppComponent {
@@ -60,9 +64,13 @@ export class AppComponent {
   readonly year = new Date().getFullYear();
   menuOpen = false;
   stuck = false;
+  isAdmin = false;
 
   constructor(router: Router) {
-    router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => (this.menuOpen = false));
+    router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe((event) => {
+      this.menuOpen = false;
+      this.isAdmin = event.urlAfterRedirects.startsWith('/admin');
+    });
   }
 
   @HostListener('window:scroll')

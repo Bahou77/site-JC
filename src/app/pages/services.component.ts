@@ -11,7 +11,7 @@ import { SERVICES } from '../data';
       <div class="wrap">
         <p class="tag tag-dark">Nos services</p>
         <h1 class="big">Tous vos travaux extérieurs.</h1>
-        <p class="page-lead">Terrassement, travaux agricoles, piscine et entretien des arbres : JCB réunit plusieurs métiers pour simplifier vos projets autour d’Agen.</p>
+        <p class="page-lead">Terrassement, travaux agricoles, piscine, débarras et entretien des arbres : JCB réunit plusieurs métiers pour simplifier vos projets autour d’Agen.</p>
       </div>
     </section>
 

@@ -27,7 +27,8 @@ interface GalleryPhoto {
           </h1>
           <p class="hero-text">
             JCB accompagne vos travaux extérieurs de la préparation du terrain aux aménagements :
-            terrassement, travaux agricoles, installation de piscine, élagage, abattage et dessouchage.
+            terrassement, travaux agricoles, piscine, débarras et valorisation de matériel, élagage,
+            abattage et dessouchage.
           </p>
           <div class="btns">
             <a class="btn btn-dark" routerLink="/contact">Demander un devis</a>
@@ -52,7 +53,7 @@ interface GalleryPhoto {
         @for (group of [1, 2]; track group) {
           <div class="ticker-group">
             <span>Multiservices</span><i>✱</i><span>Terrassement</span><i>✱</i><span>Piscine</span><i>✱</i>
-            <span>Agricole</span><i>✱</i><span>Élagage</span><i>✱</i><span>Dessouchage</span><i>✱</i>
+            <span>Agricole</span><i>✱</i><span>Débarras et valorisation de matériel</span><i>✱</i>
           </div>
         }
       </div>

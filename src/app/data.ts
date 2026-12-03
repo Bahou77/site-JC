@@ -48,8 +48,17 @@ export const SERVICES: Service[] = [
     points: ['Fouille et terrassement', 'Mise en place du bassin', 'Un seul interlocuteur']
   },
   {
-    id: 'elagage',
+    id: 'debarras',
     number: '04',
+    title: 'Débarras et valorisation de matériel',
+    group: 'terre',
+    summary: 'Débarrasser vos locaux, terrains ou dépendances.',
+    details: 'Enlèvement d’objets, de matériel et d’encombrants, avec tri et orientation vers les filières de valorisation ou de recyclage lorsque cela est possible.',
+    points: ['Débarras de maisons, dépendances et terrains', 'Tri et évacuation des encombrants', 'Valorisation ou recyclage selon le matériel']
+  },
+  {
+    id: 'elagage',
+    number: '05',
     title: 'Élagage',
     group: 'arbre',
     summary: 'Tailler pour garder des arbres sains et sûrs.',
@@ -58,7 +67,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'abattage',
-    number: '05',
+    number: '06',
     title: 'Abattage',
     group: 'arbre',
     summary: 'Faire tomber l’arbre qui doit partir, en sécurité.',
@@ -67,7 +76,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'dessouchage',
-    number: '06',
+    number: '07',
     title: 'Dessouchage',
     group: 'arbre',
     summary: 'Supprimer la souche, récupérer le terrain.',
